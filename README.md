@@ -176,6 +176,9 @@ recording buffer and effect memory are as in HD.
 Download `SuperParasites-Layers-macOS` from the latest passing run in the Actions tab and follow `INSTALL.txt`
 (universal arm64 + x86_64, macOS 11 or later). The other controls are as in HD.
 
+## Status update (29 Nov 2026)
+**Confirmed by the owner in Logic (13-14 Oct 2026; the first builds on the M4 and the Intel Mac):** installs and loads; layer switching, also from a Layer automation lane; SAVE / LOAD WAV and the file dialogs; FOLDER...; a preset bringing its layers back, also on another track; a renamed WAV found again; Record driven from automation (records only while the lane is high); Crossfade (works well by hand and from automation, no CPU spike on Logic's meter); Also Play and Also Play Pan (by hand and from automation, no zipper noise). Several items in the "Not verified" list below predate this and are now done; still open: reload after a Quality / Buffer Length / Engine Rate change, moving a saved WAV into a sub-folder, a Logic project saved and reopened with layers loaded, two instances at once, WAV files opened in other programs, measured CPU, and any hardware comparison.
+
 ## Verified and not verified
 
 **Limiter switch (version 0.3.0): built on GitHub Actions (macOS runner), every step passed, run 39075605891, commit `8b5476c`** (all earlier tests, the extended level tests and both mutation checks, the universal arm64 + x86_64 AU and VST3 build, signing, packaging). I can see each step's pass / fail, not its log text. Not yet loaded in Logic and not listened to.
