@@ -442,6 +442,39 @@ static void testBeatRepeatHold (int engineRate)
     check (rel < 0.01, "Beat repeat output does not depend on the live input while a layer plays", rel);
 }
 
+// Beat repeat falls back to its pass-through state when no CAPTURE arrives for one buffer length. On the module that state plays
+// the live input. With a layer playing the write head is held still, and the pass-through state used to replay the same 32
+// samples over and over: a steady buzz (checklist item 41). It must now play the layer straight through instead.
+static void testBeatRepeatPassThrough (int engineRate)
+{
+    std::printf ("[I3] Beat repeat pass-through with a layer playing: the layer plays straight through, no buzz (engine %s)\n", engineRate ? "48k" : "32k");
+    stmlib::Random::Seed (1);
+    Rig r (48000.0, engineRate, 0, 1, Engine::LoopingDelay);          // Buffer Length index 1 = 4 s
+    r.select (1); r.recordFull (kTone[1]);
+    const uint64_t layerHashBefore = hashOf (r.e.layerBytes (1, 0));
+    // the settings from the checklist: Pitch up, Feedback 0, Density 0, Dry/Wet 1, Size 0.5, Position 0, Stereo Spread 0.5
+    r.p.mode = Engine::BeatRepeat; r.p.pitchPot = 1.0f; r.p.feedback = 0.0f; r.p.density = 0.0f; r.p.dryWet = 1.0f;
+    r.p.size = 0.5f; r.p.position = 0.0f; r.p.stereoSpread = 0.5f; r.p.texture = 0.5f;
+    r.run (4.5, 0.0, 0.5f, 1.0);                                       // four CAPTURE presses, one second apart
+    const auto slices = r.run (2.0, 0.0);                              // slices still repeating (less than 4 s since the last press)
+    check (rms (slices, slices.size()) > 0.03, "slices are audible while CAPTURE was pressed recently", rms (slices, slices.size()));
+    r.run (2.5, 0.0);                                                  // now past one buffer length without a press: pass-through
+    const auto pass = r.run (2.0, 0.0);
+    double amp = 0.0;
+    const int tone = strongestTone (pass, pass.size(), r.hostRate, &amp);
+    const double level = rms (pass, pass.size());
+    std::printf ("    pass-through: dominant tone %d (layer is 1), amplitude %.3f, rms %.4f\n", tone, amp, level);
+    check (tone == 1, "pass-through plays the layer (its tone dominates), not a buzz", tone);
+    check (level > 0.03, "pass-through is audible", level);
+    check (level < 0.4, "pass-through is not louder than the layer", level);
+    check (amp / std::sqrt (2.0) > 0.9 * level, "pass-through output is almost entirely the layer's tone (no buzz on top)", amp, level);
+    check (r.finite, "output stays finite");
+    // the layer itself was not touched, and CAPTURE brings the slices back
+    const auto again = r.run (2.5, 0.0, 0.5f, 0.5);
+    check (rms (again, again.size()) > 0.03, "pressing CAPTURE again brings the slices back", rms (again, again.size()));
+    check (hashOf (r.e.layerBytes (1, 0)) == layerHashBefore, "the stored layer is byte-for-byte unchanged afterwards");
+}
+
 // ---- J: record does nothing in Live ---------------------------------------------------------------------------------
 static void testRecordIgnoredInLive ()
 {
@@ -1172,6 +1205,7 @@ int main()
         testQualities (rate);
         testHoldWrites (rate);
         testBeatRepeatHold (rate);
+        testBeatRepeatPassThrough (rate);
         testMemory (rate);
     }
     testRecordAndPlayAll (44100.0, 1);

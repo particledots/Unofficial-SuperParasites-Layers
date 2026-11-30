@@ -101,6 +101,16 @@ public:
 		slice_loop_begin_percent_ = 0.0f;
 		slice_play_direction_ = 1.0f;
 		alternating_loop_enabled_ = false;
+		bypass_cursor_valid_ = false;
+	}
+
+	// Unofficial SuperParasites Layers: true while a stored layer is playing and nothing may be written into the buffer. The
+	// firmware's pass-through ("bypass") state plays from the write head, which is the live input on the module. While a layer
+	// is held the head never moves, so bypass would repeat the same few samples (a steady tone). With this set, bypass plays the
+	// layer straight through, at normal speed, instead. Live (hold off) is unchanged.
+	void set_hold(bool hold) {
+		if (!hold) bypass_cursor_valid_ = false;
+		hold_ = hold;
 	}
 
 	// Quantize the loop begin and loop size as follows:
@@ -365,7 +375,17 @@ public:
 							slice_play_pos_samples_;
 
 			int64_t buffer_pos_idx;   // Extended: 64-bit
-			if (playback_mode_ == PLAYBACK_MODE_BYPASS) {
+			if (playback_mode_ == PLAYBACK_MODE_BYPASS && hold_) {
+				// Unofficial SuperParasites Layers: a layer is playing, so the write head is standing still. Play the layer
+				// straight through instead (from the oldest sample, wrapping at its end), one sample per output sample.
+				if (!bypass_cursor_valid_) {
+					bypass_cursor_ = buffer->head();
+					bypass_cursor_valid_ = true;
+				}
+				bypass_cursor_ %= buffer->size();
+				buffer_pos_idx = static_cast<int64_t>(bypass_cursor_) << 12;
+				++bypass_cursor_;
+			} else if (playback_mode_ == PLAYBACK_MODE_BYPASS) {
 				// Playback from head
 				buffer_pos_idx = static_cast<int64_t>(buffer_playback_head) << 12;
 			} else {
@@ -430,6 +450,11 @@ private:
 
 	// Number of remaining samples to be played back.
 	int32_t num_remaining_samples_in_slice_;
+
+	// Unofficial SuperParasites Layers: see set_hold().
+	bool hold_ = false;
+	bool bypass_cursor_valid_ = false;
+	int32_t bypass_cursor_ = 0;
 
 	DISALLOW_COPY_AND_ASSIGN (KammerlPlayer);
 };

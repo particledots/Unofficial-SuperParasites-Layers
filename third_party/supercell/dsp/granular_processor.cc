@@ -256,6 +256,7 @@ void GranularProcessor::ProcessGranular(
     break;
 
   case PLAYBACK_MODE_KAMMERL:
+    kammerl_.set_hold(hold_writes_);   // Unofficial SuperParasites Layers: pass-through plays the held layer, not the frozen head
     if (resolution() == 8) {
       kammerl_.Play(buffer_8_, parameters_, &output[0].l, size);
     } else {
