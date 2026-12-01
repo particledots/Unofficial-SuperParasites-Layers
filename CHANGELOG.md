@@ -7,7 +7,8 @@ Newest first.
 - **Restyled** in the Anamnesis "gold sections" look: black panel, gold framed sections with titles set into the line, cream knobs, blue lamps as the only colour, flow lines. Window is 1152 x 898 units. Cosmetic only: no control was renamed, moved out of the plug-in's list, re-ranged or removed. The old waveform display, layer buttons and WAV buttons keep their jobs.
 - **Added a panel check program** (`check/`, built and run by the workflow on Linux, 499 checks): control list and saved state against golden files written from the unchanged plug-in, every text fits, title and text pixels at 75/100/150/200%, buttons and layers behave, drawing cost. It also writes pictures of the panel to the `panel-pictures` branch.
 - **Installer** removes the old "Unofficial SuperParasites Layers.component".
-- Not verified: how it looks in Logic; sound is untouched (the audio code was not changed).
+- Built green on the macOS runner (run 46554350236; commit 4c1fe6d); panel check 499 checks, 0 failed; AU identity `aumf SPLy Ptdt`, name "particledots: Duplicatus".
+- **Confirmed by the owner, 30 Nov 2026 (Intel Mac, macOS 12.7.8):** installed, shows and works, no issues seen. Not reported: the M4 Mac mini, old projects reopening, listening. The sound is untouched (the audio code was not changed).
 
 
 ## 29 Nov 2026 — commit 18fc719 (code), README and CHANGELOG after it
