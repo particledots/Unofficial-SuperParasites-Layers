@@ -1,6 +1,14 @@
-# Changelog — Unofficial SuperParasites Layers
+# Changelog — Duplicatus (formerly Unofficial SuperParasites Layers)
 
-Newest first. The version number in CMake is still 0.5.0; the fix below has no version bump of its own, so identify the build by its commit.
+Newest first.
+
+## 0.6.0 — new look and new name: Duplicatus (30 Nov 2026)
+- **Renamed** "Unofficial SuperParasites Layers" to **Duplicatus**. The plug-in codes (SPLy / Ptdt), the parameters, their order and ranges, and the saved state are unchanged, so saved projects and presets still load. The repo name, the download name and the default folder `~/Music/Unofficial Layers` are unchanged.
+- **Restyled** in the Anamnesis "gold sections" look: black panel, gold framed sections with titles set into the line, cream knobs, blue lamps as the only colour, flow lines. Window is 1152 x 898 units. Cosmetic only: no control was renamed, moved out of the plug-in's list, re-ranged or removed. The old waveform display, layer buttons and WAV buttons keep their jobs.
+- **Added a panel check program** (`check/`, built and run by the workflow on Linux, 499 checks): control list and saved state against golden files written from the unchanged plug-in, every text fits, title and text pixels at 75/100/150/200%, buttons and layers behave, drawing cost. It also writes pictures of the panel to the `panel-pictures` branch.
+- **Installer** removes the old "Unofficial SuperParasites Layers.component".
+- Not verified: how it looks in Logic; sound is untouched (the audio code was not changed).
+
 
 ## 29 Nov 2026 — commit 18fc719 (code), README and CHANGELOG after it
 - **Fixed:** Beat repeat with a layer playing no longer falls into a steady 1 kHz buzz when no CAPTURE has arrived for one buffer length. Pass-through now plays the layer straight through (from its oldest sample, wrapping at the end) instead of replaying the same 32 samples at the frozen write head. Live (no layer) is unchanged.

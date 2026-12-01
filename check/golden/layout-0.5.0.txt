@@ -1,0 +1,27 @@
+position|Position|v1|float|0 1 0.0001 1|default 0.5
+size|Size|v1|float|0 1 0.0001 1|default 0.5
+pitch|Pitch|v1|float|0 1 0.0001 1|default 0.5
+density|Density|v1|float|0 1 0.0001 1|default 0.7
+texture|Texture|v1|float|0 1 0.0001 1|default 0.5
+dry_wet|Dry/Wet|v1|float|0 1 0.0001 1|default 0.5
+spread|Stereo Spread|v1|float|0 1 0.0001 1|default 0.5
+feedback|Feedback|v1|float|0 1 0.0001 1|default 0
+reverb|Reverb|v1|float|0 1 0.0001 1|default 0
+output_level|Output Level|v1|float|-24 24 0.01 1|default 9.03
+limiter|Limiter|v1|bool|0 1 1 1|default 1
+freeze|Freeze|v1|bool|0 1 1 1|default 0
+reverse|Reverse (granular)|v1|bool|0 1 1 1|default 0
+gate|Gate|v1|bool|0 1 1 1|default 0
+pitch_midi|Pitch Follows MIDI|v1|bool|0 1 1 1|default 0
+pitch_snap|Pitch Snap|v2|choice|0 2 1 1|default 0|Off;Steps;Semitones
+mode|Mode|v1|choice|0 7 1 1|default 0|Granular;Pitch shifter / time stretch;Looping delay;Spectral madness;Oliverb;Resonestor;Beat repeat;Spectral clouds
+quality|Quality|v1|choice|0 3 1 1|default 0|Stereo, 16-bit;Mono, 16-bit;Stereo, 8-bit (low-fi);Mono, 8-bit (low-fi)
+buffer_length|Buffer Length|v1|choice|0 3 1 1|default 2|1 s (as the module);4 s;10 s;20 s
+engine_rate|Engine Rate|v1|choice|0 1 1 1|default 0|32 kHz (original);48 kHz (HD)
+layer|Layer|v1|choice|0 6 1 1|default 0|Live;Layer 1;Layer 2;Layer 3;Layer 4;Layer 5;Layer 6
+record|Record|v1|bool|0 1 1 1|default 0
+switch_time|Switch Time|v1|float|0 2000 1 0.4|default 0
+switch_style|Switch Style|v1|choice|0 1 1 1|default 0|Dip;Crossfade
+layer_b|Also Play Layer|v1|choice|0 6 1 1|default 0|Off;Layer 1;Layer 2;Layer 3;Layer 4;Layer 5;Layer 6
+layer_b_level|Also Play Level|v1|float|0 1 0.001 1|default 0.8
+layer_b_pan|Also Play Pan|v1|float|-1 1 0.001 1|default 0

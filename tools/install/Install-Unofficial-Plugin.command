@@ -5,6 +5,7 @@
 # Installs the AU for all users in /Library/Audio/Plug-Ins/Components (Logic loads AU only). Does not install VST3.
 # Asks for the Mac password once. It touches only: the .component files next to this file,
 # the same-named copy in /Library/Audio/Plug-Ins/Components, and an old same-named copy in ~/Library/Audio/Plug-Ins/Components.
+# (For Duplicatus it also removes the old "Unofficial SuperParasites Layers.component", its former name.)
 cd "$(dirname "$0")" || exit 1
 SRC="$(pwd)"
 DEST="/Library/Audio/Plug-Ins/Components"
@@ -34,6 +35,10 @@ FAILED=0
 for C in "${COMPONENTS[@]}"; do
   NAME="$(basename "$C")"
   rm -rf "$OLDDIR/$NAME"
+  if [ "$NAME" = "Duplicatus.component" ]; then      # Duplicatus was called "Unofficial SuperParasites Layers" (same plug-in codes): remove the old copy
+    rm -rf "$OLDDIR/Unofficial SuperParasites Layers.component"
+    sudo rm -rf "$DEST/Unofficial SuperParasites Layers.component"
+  fi
   sudo rm -rf "$DEST/$NAME"
   sudo cp -R "$C" "$DEST/"
   if [ -d "$DEST/$NAME" ]; then

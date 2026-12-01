@@ -1,14 +1,18 @@
-# Unofficial SuperParasites Layers — AU / VST3 (experiment)
+# Duplicatus (formerly Unofficial SuperParasites Layers) — AU / VST3 (experiment)
 
 A copy of [Unofficial SuperParasites HD](https://github.com/particledots/Unofficial-SuperParasites-HD) (the **Engine Rate** and **Buffer Length** menus and
 the eight SuperParasites modes) with one new feature: **six stored layers**. A layer is a separate recording that you can record into, switch between, and
 play with the existing modes. Layers can be saved to and loaded from **WAV files**, presets and projects **remember which file each layer came from** and reload it, the layer switch has an optional **Switch Time** fade, and **Record** is an automatable parameter.
 
-It is a separate plug-in (code `SPLy`, "particledots: Unofficial SuperParasites Layers"), so it installs next to HD, Extended and the original.
+It is a separate plug-in (code `SPLy`, "particledots: Duplicatus"), so it installs next to HD, Extended and the original.
 Not a Mutable Instruments product, and not made or endorsed by any of the module makers.
 
 **I have not listened to it, and nothing here claims it sounds good, or better than anything else.** The tests below measure what is stored, what is
 played back and how the memory is used. Whether it is musical is for you to say.
+
+## The panel (version 0.6.0)
+Duplicatus has the Anamnesis "gold sections" look: a black panel, gold framed sections with their titles set into the top line, cream knobs inside gold range arcs, and blue lamps as the only colour (blue means a lit choice, a recording or a loading layer). Thin gold lines show how Position and Size reach the recording buffer, how Output Level feeds the Limiter, and how Switch Time belongs to Switch Style. The recording buffer picture is stored and only its live part is redrawn.
+No control changed. **Checked by `check/Check.cpp` (Linux, in the workflow):** the control list and saved state equal golden files from the 0.5.0 plug-in; every text fits its area; the title fits at 75, 100, 150 and 200%; buttons dim and act by the old rules; the live update costs far less than redrawing the whole panel. **Not verified:** how it looks in Logic.
 
 ## Waveform display with a Position marker (version 0.5.0)
 A new panel at the top of the window draws the **recording buffer** (loudest peak per column, oldest on the left, "now" on the right) and a **marker at the Position setting**:

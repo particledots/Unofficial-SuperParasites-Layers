@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<STATE>
+  <PARAM id="buffer_length" value="1.0"/>
+  <PARAM id="density" value="0.6200000047683716"/>
+  <PARAM id="dry_wet" value="0.8299999833106995"/>
+  <PARAM id="engine_rate" value="1.0"/>
+  <PARAM id="feedback" value="0.4399999976158142"/>
+  <PARAM id="freeze" value="1.0"/>
+  <PARAM id="gate" value="1.0"/>
+  <PARAM id="layer" value="3.0"/>
+  <PARAM id="layer_b" value="5.0"/>
+  <PARAM id="layer_b_level" value="0.3500000238418579"/>
+  <PARAM id="layer_b_pan" value="-0.3999999761581421"/>
+  <PARAM id="limiter" value="0.0"/>
+  <PARAM id="mode" value="5.0"/>
+  <PARAM id="output_level" value="-5.5"/>
+  <PARAM id="pitch" value="0.3100000023841858"/>
+  <PARAM id="pitch_midi" value="1.0"/>
+  <PARAM id="pitch_snap" value="2.0"/>
+  <PARAM id="position" value="0.7099999785423279"/>
+  <PARAM id="quality" value="3.0"/>
+  <PARAM id="record" value="0.0"/>
+  <PARAM id="reverb" value="0.5799999833106995"/>
+  <PARAM id="reverse" value="1.0"/>
+  <PARAM id="size" value="0.3299999833106995"/>
+  <PARAM id="spread" value="0.2699999809265137"/>
+  <PARAM id="switch_style" value="1.0"/>
+  <PARAM id="switch_time" value="400.0"/>
+  <PARAM id="texture" value="0.1799999922513962"/>
+</STATE>
